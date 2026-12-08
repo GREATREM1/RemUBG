@@ -3,69 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Battle Game</title>
+  <title>Home</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      padding: 16px;
-      background: #222;
-    }
-
-    nav a {
-      color: white;
-      font-size: 1.25rem;
-      text-decoration: none;
-    }
-
-    nav a:hover,
-    nav a[aria-current="page"] {
-      text-decoration: underline;
-    }
-
-    main {
-      padding: 20px;
-    }
-
-    #battle button,
-    #start {
-      margin: 6px;
-      padding: 8px 14px;
-      cursor: pointer;
-    }
-  </style>
 </head>
 <body>
   <nav aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="game.html" aria-current="page">Game</a>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="game.html">Game</a>
     <a href="about.html">About</a>
   </nav>
 
   <main>
-    <h1>Battle Arena</h1>
-
-    <label for="opponent">Choose an opponent:</label>
-    <select id="opponent">
-      <option value="Goblin">Goblin</option>
-      <option value="Knight">Knight</option>
-      <option value="Dragon">Dragon</option>
-    </select>
-
-    <button id="start" type="button" disabled>Loading Python…</button>
-
-    <section id="battle" hidden>
-      <p id="health"></p>
-      <button class="action" data-action="Attack" type="button">Attack</button>
-      <button class="action" data-action="Defend" type="button">Defend</button>
-      <button class="action" data-action="Heal" type="button">Heal</button>
-      <p id="result" aria-live="polite"></p>
-    </section>
+    <h1>IM TRYING TO ADD GAMES OKAY JUDE THIS TAKES TIME</h1>
+    <p>Still trying to figure this out...</p>
   </main>
-
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>
