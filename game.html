@@ -1,21 +1,25 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <nav aria-label="Main navigation">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="game.html">Game</a>
-    <a href="about.html">About</a>
-  </nav>
+<main>
+  <h1>Battle Arena</h1>
 
-  <main>
-    <h1>WILL ADD GAMES SOON</h1>
-    <p>(I hope)</p>
-  </main>
-</body>
-</html>
+  <label for="opponent">Choose an opponent:</label>
+  <select id="opponent">
+    <option value="Goblin">Goblin</option>
+    <option value="Knight">Knight</option>
+    <option value="Dragon">Dragon</option>
+  </select>
+
+  <button id="start" disabled>Loading Python…</button>
+
+  <section id="battle" hidden>
+    <p id="health"></p>
+
+    <button class="action" type="button">Attack</button>
+    <button class="action" type="button">Defend</button>
+    <button class="action" type="button">Heal</button>
+
+    <p id="result" aria-live="polite"></p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script src="script.js"></script>
