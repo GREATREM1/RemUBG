@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the Number</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { max-width: 500px; margin: 24px auto; padding: 0 16px; }
+    input, button { font: inherit; padding: 8px; margin: 4px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="game.html">Battle</a>
+    <a href="tic-tac-toe.html">Tic-Tac-Toe</a>
+    <a href="guess.html" aria-current="page">Guess the Number</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <main>
+    <h1>Guess the Number</h1>
+    <p>I’m thinking of a whole number between 1 and 100. Can you guess it?</p>
+
+    <form id="guess-form">
+      <label for="guess">Your guess:</label>
+      <input id="guess" type="number" min="1" max="100" required>
+      <button type="submit">Guess</button>
+    </form>
+
+    <p id="message" aria-live="polite">Enter a number from 1 to 100.</p>
+    <p id="attempts"></p>
+    <button id="new-game" type="button">New Number</button>
+  </main>
+
+  <script src="guess.js" defer></script>
+</body>
+</html>
