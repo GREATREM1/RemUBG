@@ -1,3 +1,4 @@
+import json
 import random
 
 OPPONENTS = {
@@ -6,61 +7,51 @@ OPPONENTS = {
     "Dragon": {"health": 100, "attack": 16},
 }
 
-def start_battle(opponent_name):
+def start_battle_json(opponent_name):
     opponent = OPPONENTS[opponent_name]
-
     battle = {
         "opponent": opponent_name,
         "player_health": 100,
         "opponent_health": opponent["health"],
     }
+    return json.dumps(battle)
 
-    return battle
-
-
-def take_turn(battle, action):
+def take_turn_json(battle_json, action):
+    battle = json.loads(battle_json)
     opponent_name = battle["opponent"]
     opponent = OPPONENTS[opponent_name]
 
-    message = ""
-
     if battle["player_health"] <= 0 or battle["opponent_health"] <= 0:
-        return battle, "The battle is already over."
+        return json.dumps({
+            "battle": battle,
+            "message": "The battle is already over."
+        })
 
     if action == "Attack":
         damage = random.randint(10, 18)
-        battle["opponent_health"] -= damage
+        battle["opponent_health"] = max(0, battle["opponent_health"] - damage)
         message = f"You attack for {damage} damage."
 
     elif action == "Defend":
-        battle["_defending"] = True
-        message = "You brace for the opponent's attack."
+        damage = random.randint(opponent["attack"] - 3, opponent["attack"] + 3)
+        damage = max(0, damage // 2)
+        battle["player_health"] = max(0, battle["player_health"] - damage)
+        message = f"You defend. The {opponent_name} hits you for {damage} damage."
 
     elif action == "Heal":
         healing = random.randint(8, 16)
         battle["player_health"] = min(100, battle["player_health"] + healing)
         message = f"You heal for {healing} health."
-
-    if battle["opponent_health"] <= 0:
-        battle["opponent_health"] = 0
-        return battle, message + f" You defeated the {opponent_name}!"
-
-    damage = random.randint(
-        opponent["attack"] - 3,
-        opponent["attack"] + 3,
-    )
-
-    if battle.get("_defending"):
-        damage = max(0, damage // 2)
-        battle["_defending"] = False
-        message += f" You blocked part of the attack and take {damage} damage."
-    else:
+        damage = random.randint(opponent["attack"] - 3, opponent["attack"] + 3)
+        battle["player_health"] = max(0, battle["player_health"] - damage)
         message += f" The {opponent_name} attacks for {damage} damage."
 
-    battle["player_health"] -= damage
-    battle["player_health"] = max(0, battle["player_health"])
+    else:
+        message = "Choose Attack, Defend, or Heal."
 
-    if battle["player_health"] <= 0:
+    if battle["opponent_health"] <= 0:
+        message += f" You defeated the {opponent_name}!"
+    elif battle["player_health"] <= 0:
         message += " You were defeated."
 
-    return battle, message
+    return json.dumps({"battle": battle, "message": message})
